@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KL Global — 300 Income Streams. One Brand.</title>
+  <meta name="description" content="KL Global — Lockard Entertainment LLC. Digital empire: music, merch, AI, automation, and more."/>
+  <style>
+    /* ---------- BASIC RESET ---------- */
+    :root{
+      --red:#cc0000;
+      --black:#070707;
+      --char:#1a1a1a;
+      --muted:#bfbfbf;
+      --accent:#e53935;
+      --glass: rgba(255,255,255,0.03);
+      --card: rgba(255,255,255,0.03);
+      --accent-dark: #8a0000;
+      --max-width:1100px;
+      --radius:12px;
+      font-family: "Inter", system-ui, -apple-system, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      background: linear-gradient(180deg, #050505 0%, #0b0b0b 100%);
+      color:#efefef;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:36px 18px;
+      display:flex;
+      justify-content:center;
+      font-size:16px;
+    }
+    .wrap{width:100%;max-width:var(--max-width);}
+
+    /* ---------- HEADER ---------- */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:26px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .logo{
+      background:linear-gradient(180deg,var(--red),var(--accent-dark));
+      color:black;
+      font-weight:900;
+      padding:8px 12px;
+      border-radius:10px;
+      font-size:20px;
+      letter-spacing:2px;
+      box-shadow:0 6px 18px rgba(204,0,0,0.18), inset 0 -4px 12px rgba(0,0,0,0.12);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .logo .KL{
+      background:rgba(0,0,0,0.18);
+      padding:6px 8px;
+      border-radius:8px;
+      font-weight:900;
+      transform:skewX(-6deg);
+    }
+    .title{
+      display:flex;
+      flex-direction:column;
+      line-height:1;
+    }
+    .title h1{font-size:14px; font-weight:800; color:var(--red)}
+    .title p{font-size:12px; color:var(--muted); margin-top:4px}
+
+    nav a{
+      color:var(--muted);
+      margin-left:16px;
+      text-decoration:none;
+      font-weight:600;
+    }
+    nav a.primary{
+      color:white;
+      padding:8px 12px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border-radius:8px;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+      border-radius:20px;
+      padding:34px;
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:28px;
+      align-items:center;
+      margin-bottom:28px;
+      position:relative;
+      overflow:hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+    .paisley-acc{
+      position:absolute;
+      right:-120px;
+      top:-80px;
+      opacity:0.08;
+      transform:rotate(12deg) scale(1.6);
+    }
+    .hero h2{
+      color:white;
+      font-size:28px;
+      margin-bottom:10px;
+      letter-spacing:0.6px;
+    }
+    .hero p{color:var(--muted); margin-bottom:18px}
+
+    .cta-row{display:flex; gap:12px; align-items:center}
+    .btn{
+      display:inline-block;
+      padding:12px 18px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:800;
+      letter-spacing:0.6px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.5);
+      cursor:pointer;
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--red),var(--accent));
+      color:white;
+      border:2px solid rgba(255,255,255,0.02);
+    }
+    .btn-ghost{
+      background:transparent;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    /* ---------- CARDS / PRODUCTS ---------- */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap:16px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:14px;
+      padding:14px;
+      border:1px solid rgba(255,255,255,0.03);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{transform:translateY(-6px); box-shadow:0 20px 45px rgba(0,0,0,0.65)}
+    .product-thumb{
+      height:120px;
+      border-radius:10px;
+      background:linear-gradient(180deg, rgba(204,0,0,0.14), rgba(0,0,0,0.12));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:10px;
+      position:relative;
+      overflow:hidden;
+    }
+    .product-thumb .paisley{
+      position:absolute; inset:0; opacity:0.06; background-image: url('data:image/svg+xml;utf8,\
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">\
+      <path d="M10 50 C 20 10, 40 10, 50 30 S 80 60, 90 40" stroke="%23ffffff" stroke-width="0.6" fill="none" stroke-linecap="round"/>\
+      </svg>');
+      background-size:200% 200%;
+      mix-blend-mode:overlay;
+    }
+    .price{font-weight:900; color:var(--red); margin-right:8px}
+    .small{font-size:13px; color:var(--muted)}
+
+    /* ---------- SECTIONS ---------- */
+    section{margin-bottom:28px}
+    h3{font-size:18px; margin-bottom:12px; color:white}
+    .muted{color:var(--muted); font-size:14px}
+
+    /* ---------- AFFILIATE / FORMS ---------- */
+    form.inline{display:flex; gap:10px; align-items:center}
+    input[type="email"], input[type="text"]{
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      background:transparent;
+      color:white;
+      outline:none;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer{color:var(--muted); font-size:13px; padding:18px; text-align:center}
+    .legal{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:8px}
+
+    /* ---------- UTIL ---------- */
+    .label{font-size:12px; color:var(--muted); margin-bottom:6px}
+    .center{display:flex; align-items:center; justify-content:center}
+    .badge{background:rgba(255,255,255,0.03); padding:6px 8px;border-radius:8px;font-weight:700}
+
+    /* Responsive */
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr; padding:22px}
+      header{flex-direction:column; align-items:flex-start; gap:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- ================= HEADER ================= -->
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <div class="KL">KL</div>
+          <div style="display:flex;flex-direction:column;text-align:left;">
+            <div style="font-size:12px;color:#0b0b0b;font-weight:900;">LOCKARD</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.8);margin-top:2px">ENTERTAINMENT LLC</div>
+          </div>
+        </div>
+        <div class="title">
+          <h1>KL Global — 300 Income Streams. One Brand.</h1>
+          <p>Red & Black — Street-luxe meets automation</p>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#products">Products</a>
+        <a href="#affiliate">Affiliate</a>
+        <a href="#ai">AI Systems</a>
+        <a class="primary" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div>
+        <h2>Launch fast. Earn from everywhere.</h2>
+        <p class="muted">KL Global by Lockard Entertainment — your plug-and-play digital empire. Music, merch, AI tools, funnels, and automated income channels — all on one site.</p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" id="openLead" href="#lead">Get Instant Access</a>
+          <a class="btn btn-ghost" href="#products">Shop Ready Products</a>
+          <a class="btn" onclick="copyCashtag()" style="background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)">Copy Cashtag</a>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center;">
+          <div class="badge">Launch Mode: <strong style="margin-left:8px;color:var(--red)">MAX INCOME</strong></div>
+          <div style="color:var(--muted);margin-left:8px;font-size:13px">Platform: Static (Termux / GitHub Pages)</div>
+        </div>
+
+        <div style="margin-top:14px;color:var(--muted);font-size:13px">
+          <strong>Tip:</strong> Click any product &rarr; hit Pay to open CashApp. Upload product files to <code>/assets/</code> when you go live.
+        </div>
+      </div>
+
+      <div style="background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.04)); padding:18px; border-radius:14px;">
+        <h3 style="margin-bottom:8px">Pay Now</h3>
+        <p class="muted" style="margin-bottom:10px">Accepting CashApp instantly. Secure, fast, mobile-first.</p>
+
+        <!-- CashApp Button -->
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a id="cashMain" class="btn btn-primary" href="https://cash.app/$lockard356" target="_blank" rel="noopener">💵 Pay with CashApp — @lockard356</a>
+          <a class="btn btn-ghost" onclick="openCheckoutPrompt()">Quick Checkout (choose product)</a>
+          <div class="muted" style="font-size:13px">Or scan on mobile. CashApp opens the app when available.</div>
+        </div>
+      </div>
+
+      <!-- subtle paisley svg -->
+      <svg class="paisley-acc" width="280" height="280" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none" stroke="#cc0000" stroke-width="1.2" opacity="0.22">
+          <path d="M20 80 C 30 40, 60 30, 80 50 S 110 90, 95 102" />
+          <path d="M40 65 C 45 50, 60 45, 72 58" />
+          <circle cx="50" cy="78" r="3" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- ================= PRODUCTS (10 starter) ================= -->
+    <section id="products">
+      <h3>Ready-to-Sell Products — Starter Pack (10)</h3>
+      <p class="muted">These 10 go live with your site. Each Buy button opens CashApp with your Cashtag. After purchase, provide file link or set up auto-delivery later.</p>
+
+      <div class="grid" style="margin-top:16px;">
+        <!-- Product template repeated -->
+        <!-- Product 1 -->
+        <div class="card">
+          <div class="product-thumb">
+            <div style="z-index:2;text-align:center">
+              <div style="font-weight:900;font-size:18px">Beat Pack Vol.1</div>
+              <div class="small" style="margin-top:6px">10 hard-hitting beats | WAV</div>
+            </div>
+            <div class="paisley"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="price">$25</div>
+              <div class="small">Instant download</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <a class="btn btn-primary" href="https://cash.app/$lockard356" target="_blank">Buy</a>
+              <a class="btn btn-ghost" onclick="addToCart('Beat Pack Vol.1',25)">Add to cart</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="card">
+          <div class="product-thumb">
+            <div style="z-index:2;text-align:center">
+              <div style="font-weight:900;font-size:18px">Sample Kit — Red</div>
+              <div class="small" style="margin-top:6px">100 samples & FX</div>
+            </div>
+            <div class="paisley"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="price">$19</div>
+              <div class="small">Royalty-free</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <a class="btn btn-primary" href="https://cash.app/$lockard356" target="_blank">Buy</a>
+              <a class="btn btn-ghost" onclick="addToCart('Sample Kit — Red',19)">Add to cart</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="card">
+          <div class="product-thumb">
+            <div style="z-index:2;text-align:center">
+              <div style="font-weight:900;font-size:18px">Logo + Brand Pack</div>
+              <div class="small" style="margin-top:6px">3 logos, 2 banners</div>
+            </div>
+            <div class="paisley"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="price">$120</div>
+              <div class="small">Commercial use</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <a class="btn btn-primary" href="https://cash.app/$lockard356" target="_blank">Buy</a>
+              <a class="btn btn-ghost" onclick="addToCart('Logo + Brand Pack',120)">Add to cart</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="card">
+          <div class="product-thumb">
+            <div style="z-index:2;text-align:center">
+              <div style="font-weight:900;font-size:18px">Producer Course — Mini</div>
+              <div class="small" style="margin-top:6px">Video + workbook</div>
+            </div>
+            <div class="paisley"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="price">$49</div>
+              <div class="small">Lifetime access</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <a class="btn btn-primary" href="https://cash.app/$lockard356" target="_blank">Buy</a>
+              <a class="btn btn-ghost" onclick="addToCart('Producer Course — Mini',49)">Add to cart</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="card">
+          <div class="product-thumb">
+            <div style="z-index:2;text-align:center">
+              <div style="font-weight:900;font-size:18px">Merch Drop Template</div>
+              <div class="small" style="margin-top:6px">Shopify-ready files</div>
+            </div>
+            <div class="paisley"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="price">$35</div>
+              <div class="small">Printable sources</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <a class="btn btn-primary" href="https://cash.app/$lockard356" target="_blank">Buy</a>
+              <a class="btn btn-ghost" onclick="addToCart('Merch Drop Template',35)">Add to cart</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="card">
+          <div class="product-thumb">
+            <div style="z-index:2;text-align:center">
+              <div style="font-weight:900;font-size:18px">AI Promo Kit</div>
+              <div class="small" style="margin-top:6px">Ads + captions</div>
+            </div>
+            <div class="paisley"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="price">$29</div>
+              <div class="small">Editable</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <a class="btn btn-primary" href="https://cash.app/$lockard356" target="_blank">Buy</a>
+              <a class="btn btn-ghost" onclick="addToCart('AI Promo Kit',29)">Add to cart</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="card">
+          <div class="product-thumb">
+            <div style="z-index:2;text-align:center">
+              <div style="font-weight:900;font-size:18px">Beat Lease Pack</div>
+              <div class="small" style="margin-top:6px">Lease 30 beats</div>
+            </div>
+            <div class="paisley"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="price">$149</div>
+              <div class="small">Recurring revenue</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <a class="btn btn-primary" href="https://cash.app/$lockard356" target="_blank">Buy</a>
+              <a class="btn btn-ghost" onclick="addToCart('Beat Lease Pack',149)">Add to cart</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="card">
+          <div class="product-thumb">
+            <div style="z-index:2;text-align:center">
+              <div style="font-weight:900;font-size:18px">Songwriting Pack</div>
+              <div class="small" style="margin-top:6px">Hooks + templates</div>
+            </div>
+            <div class="paisley"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="price">$15</div>
+              <div class="small">Instant value</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <a class="btn btn-primary" href="https://cash.app/$lockard356" target="_blank">Buy</a>
+              <a class="btn btn-ghost" onclick="addToCart('Songwriting Pack',15)">Add to cart</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 9 -->
+        <div class="card">
+          <div class="product-thumb">
+            <div style="z-index:2;text-align:center">
+              <div style="font-weight:900;font-size:18px">Visualizer Video Pack</div>
+              <div class="small" style="margin-top:6px">5 visualizers</div>
+            </div>
+            <div class="paisley"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="price">$39</div>
+              <div class="small">Editable</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <a class="btn btn-primary" href="https://cash.app/$lockard356" target="_blank">Buy</a>
+              <a class="btn btn-ghost" onclick="addToCart('Visualizer Video Pack',39)">Add to cart</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 10 -->
+        <div class="card">
+          <div class="product-thumb">
+            <div style="z-index:2;text-align:center">
+              <div style="font-weight:900;font-size:18px">Ultimate Launch Pack</div>
+              <div class="small" style="margin-top:6px">10x assets + funnel</div>
+            </div>
+            <div class="paisley"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div class="price">$299</div>
+              <div class="small">Done-for-you</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <a class="btn btn-primary" href="https://cash.app/$lockard356" target="_blank">Buy</a>
+              <a class="btn btn-ghost" onclick="addToCart('Ultimate Launch Pack',299)">Add to cart</a>
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- grid -->
+    </section>
+
+    <!-- ================= CART & CHECKOUT (simple) ================= -->
+    <section id="cart">
+      <h3>Your Cart (demo)</h3>
+      <p class="muted">Cart is stored in your browser. Click Checkout to open CashApp with total amount and your Cashtag. This is a simple workflow for the static launch. Later we can connect webhooks for auto-delivery.</p>
+
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <div id="cartItems" style="flex:1;min-width:220px"></div>
+        <div style="min-width:260px;background:var(--card);padding:14px;borde
